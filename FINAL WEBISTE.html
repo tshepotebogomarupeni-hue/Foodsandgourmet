@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olive Store</title>
+<style>
+:root{
+    --brand-green:#6f8f2f;         /* matches your logo vibe */
+    --text:#111;
+    --muted:#666;
+    --bg:#ffffff;
+    --soft:#f6f6f6;
+    --card:#ffffff;
+    --border:#e6e6e6;
+    --shadow:0 10px 30px rgba(0,0,0,0.08);
+    --radius:16px;
+}
+
+*{ box-sizing:border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* HEADER */
+header {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border);
+    z-index: 999;
+}
+
+header a {
+    color: var(--text);
+    text-decoration: none;
+    margin-right: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+header a:hover{
+    color: var(--brand-green);
+}
+
+header .nav-left{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+}
+
+header .nav-right a{
+    margin-right: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+header .nav-right a:hover{
+    border-color: var(--brand-green);
+}
+
+/* SECTIONS */
+section {
+    padding: 72px 28px;
+}
+
+h2{
+    margin: 0 0 14px 0;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+}
+h3{
+    margin: 42px 0 16px 0;
+    font-size: 20px;
+}
+
+/* HERO */
+.hero {
+    height: 78vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    position: relative;
+    padding: 72px 28px;
+}
+
+/* subtle overlay so text stays readable on any hero image */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.55) 0%,
+        rgba(0,0,0,0.28) 45%,
+        rgba(0,0,0,0.08) 100%
+    );
+}
+
+.hero .hero-inner{
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    margin: 0 0 10px 0;
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.hero p{
+    margin: 0 0 18px 0;
+    color: rgba(255,255,255,0.9);
+    font-size: 16px;
+    max-width: 520px;
+}
+
+/* BUTTONS */
+.btn {
+    background: var(--brand-green);
+    color: #fff;
+    padding: 14px 22px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 800;
+    border-radius: 999px;
+    box-shadow: 0 10px 20px rgba(111,143,47,0.25);
+}
+
+.btn:hover{
+    transform: translateY(-1px);
+}
+
+.btn:active{
+    transform: translateY(0px);
+}
+
+/* SHOP */
+#shop{
+    background: var(--soft);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+.cart-content li{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    gap: 10px;
+}
+.cart-content li button{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    border:1px solid #e6e6e6;
+    background:#fff;
+    cursor:pointer;
+}
+
+.cart-content,
+.cart-content * {
+    color: #000 !important;
+}
+
+/* PRODUCT CARD */
+.card {
+    border: 1px solid var(--border);
+    padding: 18px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;     /* keep product clean */
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.card h4{
+    margin: 6px 0 10px 0;
+    font-size: 18px;
+}
+
+.card button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--brand-green);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 800;
+    border-radius: 12px;
+    transition: 0.15s ease;
+}
+
+.card button:hover {
+    background: var(--brand-green);
+    color: #fff;
+}
+
+/* Oils as a two-column grid (like Accessories) */
+.oil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+/* oil-card mirrors .card layout (image on top, details bottom) */
+.oil-card {
+    border: 1px solid var(--border);
+    padding: 18px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.oil-card .oil-image img {
+    width: 100%;
+    height: 300px;            /* fixed height so both images are same size */
+    object-fit: contain;      /* cleaner for product */
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.oil-card .oil-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.oil-card .oil-details h4 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+}
+
+.oil-card .oil-details p {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.oil-card .oil-details button {
+    width: 100%;
+    margin-bottom: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--brand-green);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 800;
+    border-radius: 12px;
+    transition: 0.15s ease;
+}
+
+.oil-card .oil-details button:hover {
+    background: var(--brand-green);
+    color: #fff;
+}
+
+/* ABOUT */
+.fullscreen-section {
+    min-height: 55vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    background: #fff;
+    padding-top: 72px;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    gap: 32px;
+    align-items: left;
+}
+
+.about-text h2{
+    font-size: 32px;
+}
+
+.about-text p{
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.about-image img {
+    width: 130%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* SUBSCRIBE / FOOTER */
+.black {
+    background: #0b0b0b;
+    color: #fff;
+}
+
+.black h2{
+    color:#fff;
+}
+
+form{
+    max-width: 820px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+}
+
+input::placeholder, textarea::placeholder{
+    color: rgba(255,255,255,0.7);
+}
+
+.footer-social {
+    display: flex;
+    gap: 16px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-social a {
+    color:#fff;
+    text-decoration: none;
+    font-weight: 800;
+    opacity: 0.9;
+}
+
+.footer-social a:hover{
+    opacity: 1;
+    color: var(--brand-green);
+}
+
+/* CART MODAL */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.cart-content {
+    background: #fff;
+    padding: 22px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+}
+
+.cart-content h2 {
+    margin-top: 0;
+}
+
+.cart-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-content li {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+.cart-content button {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: none;
+    background: var(--brand-green);
+    color: #fff;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 900;
+    border-radius: 12px;
+}
+
+/* Customer details input visibility */
+.cart-content input:focus,
+.cart-content textarea:focus {
+    outline: none;
+    border-color: #6f8f2f;
+    background: #ffffff;
+}
+
+.cart-content input::placeholder,
+.cart-content textarea::placeholder {
+    color: #777;
+}
+
+/* Force cart text black (your earlier issue) */
+.cart-content,
+.cart-content * {
+  color: #000 !important;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+    .about-container{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header{
+        padding: 14px 16px;
+    }
+    section{
+        padding: 58px 16px;
+    }
+    .hero{
+        height: 70vh;
+        padding: 58px 16px;
+    }
+    .hero h1{
+        font-size: 40px;
+    }
+    .oil-card .oil-image img {
+        height: 220px;
+    }
+    .oil-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="nav-left">
+        <a href="#shop">Shop</a>
+        <a href="#about">About Us</a>
+    </div>
+    <div class="nav-right">
+        <a onclick="openCart()">Cart (<span id="count">0</span>)</a>
+    </div>
+</header>
+
+<!-- KEEPING YOUR HERO IMAGE LINE AS-IS -->
+<section class="hero" style="background-image:url('Olive Logo Placement.png');">
+    <div class="hero-inner">
+        <h1>Pure. Natural. Premium.</h1>
+        <p>Handcrafted gourmet foods made to elevate everyday cooking.</p>
+        <a href="#shop"><button class="btn">Shop Now</button></a>
+    </div>
+</section>
+
+<section id="shop">
+    <h2>Shop Our Products</h2>
+
+    <!-- Oils Section: two cards in a grid, images same size -->
+    <h3>Oils</h3>
+    <div class="oil-grid">
+        <!-- Extra Virgin Olive Oil -->
+        <div class="oil-card">
+            <div class="oil-image">
+                <img src="1..PNG" alt="Olive Oil Image Placeholder">
+            </div>
+            <div class="oil-details">
+                <h4>Extra Virgin Olive Oil</h4>
+                <p>100% pure, cold-pressed Olive Oil.</p>
+                <button onclick="addItem('Olive Oil 250ml - Price to be confirmed')">Add 250ml - R109,99 - R129.99</button>
+            </div>
+        </div>
+
+        <!-- Macadamia Oil -->
+        <div class="oil-card">
+            <div class="oil-image">
+                <img src="2..PNG" alt="100% Pure Macadamia Oil Image Placeholder">
+            </div>
+            <div class="oil-details">
+                <h4>Extra Virgin Macadamia Oil</h4>
+                <p>100% pure, cold-pressed Macadamia Oil.</p>
+                <button onclick="addItem('Macadamia Oil 250ml - Price to be confirmed')">Add 250ml - R69,99 - R89,99</button>
+            </div>
+        </div>
+
+        <!-- Avacado Oil -->
+        <div class="oil-card">
+            <div class="oil-image">
+                <img src="3..PNG" alt="Avacado Oil Image Placeholder">
+            </div>
+            <div class="oil-details">
+                <h4>Extra Virgin Avacado Oil</h4>
+                <p>100% pure, cold-pressed Avacado Oil.</p>
+                <button onclick="addItem('Avacado Oil 250ml - Price to be confirmed')">Add 250ml - R129,99 - R149,99</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Flavor Lab Section -->
+    <h3>The Flavor Lab</h3>
+    <div class="grid">
+        <div class="card"><img src="4..PNG" alt="Paprika Placeholder"><h4>Red Confetti</h4><button type="button" onclick="addIte('Red Confetti - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="5..PNG" alt="Turmeric Placeholder"><h4>Golden Glow</h4><button type="button" onclick="addIte('Golden Glow - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="6..PNG" alt="Black Pepper Placeholder"><h4>Chef's Attitude</h4><button type="button" onclick="addIte('Chef's Attitude - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="7..PNG" alt="Rosemary Placeholder"><h4>Sunday Roast Whisper</h4><button type="button" onclick="addIte('Sunday Roast Whisper - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="8..PNG" alt="Thyme Placeholder"><h4>Tiny Forest</h4><button type="button" onclick="addIte('Tiny Forest - R0,00')"> LAUNCHING SOON </button></div>
+    </div>
+
+    <!-- Te Swett Jar Section -->
+    <h3>The Sweet Jar</h3>
+    <div class="grid">
+        <div class="card"><img src="9..PNG" alt="Grape Jam Placeholder"><h4>Purple Happiness</h4><button onclick="addIte('Purple Happiness - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="10..PNG" alt="Naartjie Jam Placeholder"><h4>Sunshine Spread</h4><button onclick="addIte('Sunshine Spread - R0,00')"> LAUNCHING SOON  </button></div>
+        <div class="card"><img src="11..PNG" alt="Blueberry Jam Placeholder"><h4>Midnight Sweetness</h4><button onclick="addIte('Midnight Sweetness - R0,00')"> LAUNCHING SOON  </button></div>
+        <div class="card"><img src="12..PNG" alt="Lemon Placeholder"><h4>Wake-Up Spread</h4><button onclick="addIte('Wake-Up Spread - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="13..PNG" alt="Plum Jam Placeholder"><h4>Royal Breakfast</h4><button onclick="addIte('Royal Breakfast - R0,00')"> LAUNCHING SOON </button></div>
+    </div>
+
+    <!-- Value Pack -->
+    <h3>Value Pack</h3>
+    <div class="grid">
+        <div class="card"><img src="14..png" alt="Oil Bottles Placeholder"><h4> THE OIL BOX - (Recommended) </h4><button onclick="addItem('3 x 250ml - Price to be confirmed')"> Add 3 x 250ml - R279,99 - R319,99 </button></div>
+        <div class="card"><img src="15..png" alt="ALL JAM Placeholder"><h4> THE BREAKFAST BOX </h4><button onclick="addIte('The Breakfast Box - R0,00')"> LAUNCHING SOON </button></div>
+        <div class="card"><img src="16..png" alt="5 Spices Placeholder"><h4> THE KITCHEN ESSENTIALS </h4><button onclick="addIte('The Kitchen Essentials - R0,00')"> LAUNCHING SOON  </button></div>
+    </div>
+</section>
+
+<section id="about" class="fullscreen-section">
+    <div class="about-container">
+        <div class="about-text">
+            <h2>About Us</h2>
+<p>At Foods and Gourmet our passion begins with flavor — the kind that brings people together, tells a story, and turns everyday meals into meaningful moments.</p>
+
+<p>We believe that great food starts with carefully chosen ingredients and thoughtful preparation. That belief is what guides everything we do; from the way we source our raw materials to how we develop each product in our kitchen. Our goal is simple: to create products that feel honest, flavorful, and made with purpose.</p>
+
+<p>Our upcoming collections include a curated range of spices and herbs, as well as fruit-forward jams and preserves. Each line is being developed with attention to balance, aroma, texture, and taste — ensuring that every jar reflects quality you can trust and flavors you’ll love.</p>
+
+<p>We take inspiration from traditional methods while embracing modern standards of consistency and care. Whether it’s the warmth of a spice blend or the sweetness of a perfectly preserved fruit, our products are designed to enhance your cooking and add joy to your table.</p>
+
+<p>This is just the beginning for us.</p>
+        </div>
+        <div class="about-image">
+            <img src="Still Life with Horses.png" alt="About Us Image Placeholder">
+        </div>
+    </div>
+</section>
+
+<section class="black">
+    <h2>Subscribe</h2>
+    <form>
+        <input placeholder="Name">
+        <input placeholder="Surname">
+        <input placeholder="Email">
+        <textarea placeholder="Comment"></textarea>
+        <button class="btn" type="button" onclick="window.open('https://docs.google.com/spreadsheets/d/1uBiQlEBcyMC_2vfoU9MpYoiP4DePq_himNnt1WH2CEQ/edit?gid=0#gid=0')">Send</button>
+ Thank you for subscribing! We will be in touch soon
+        <div class="footer-social">
+            <a href="https://www.instagram.com/foodsandgourmet/?__pwa=1">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61585528965849">Facebook</a>
+            <a href="https://www.tiktok.com/@foodsandgourmet">Tiktok</a>
+            <a href="https://www.linkedin.com/company/foodsandgourmet/?viewAsMember=true">LinkedIn</a>
+        </div>
+    </form>
+<div class="cart-modal" id="cartModal">
+  <div class="cart-content">
+    <h2>Your Cart</h2>
+
+  <div id="cartStep1">
+      <ul id="cartItems"></ul>
+
+     <div id="cartTotal" style="margin-top:15px;font-weight:900;font-size:18px;">
+      Total bill to pay: R0,00
+      </div>
+       <button type="button" onclick="goToDetails()">Send Order</button>
+      <button type="button" onclick="closeCart()" style="margin-top:10px; background:#ccc; color:#000;">Close</button>
+    </div>
+ <div id="cartStep2" style="display:none; margin-top:10px;">
+      <h3 style="margin:10px 0 10px 0;">Your Details</h3>
+
+      <input id="custName" placeholder="Full Name" />
+      <input id="custPhone" placeholder="Phone Number" />
+      <input id="custEmail" placeholder="Email Address" />
+      <textarea id="custAddress" placeholder="Delivery Address (optional)"></textarea>
+
+      <button type="button" onclick="submitOrder()">Submit Order</button>
+      <button type="button" onclick="backToCart()" style="margin-top:10px; background:#ccc; color:#000;">Back</button>
+    </div>
+
+  </div>
+</div>
+<section id="cart-review" style="display:none; background:#f2f2f2;">
+    <h2>Review Your Order</h2>
+
+    <ul id="reviewCartItems" style="list-style:none; padding:0; margin-bottom:20px;"></ul>
+<div id="cartTotal" style="margin-top:15px;font-weight:bold;font-size:18px;">
+  Total bill to pay: R0.00
+</div>
+    <button class="btn" onclick="sendCartEmail()">Send Order</button>
+    <button class="btn" style="background:#ccc; color:#000; margin-left:10px;" onclick="closeReview()">Back to Shop</button>
+</section>
+
+<script>
+var cart = {}; // { "Item - Rxx,xx": qty }
+
+function addItem(item) {
+  cart[item] = (cart[item] || 0) + 1;
+  updateCartCount();
+}
+
+function updateCartCount() {
+  var totalQty = 0;
+  Object.values(cart).forEach(function(qty){ totalQty += qty; });
+  document.getElementById('count').innerHTML = totalQty;
+}
+
+function getPrice(itemText) {
+  var match = itemText.match(/R\s*([\d]+(?:[.,]\d+)?)/i);
+  if (!match) return 0;
+  var num = match[1].replace(',', '.');
+  var value = parseFloat(num);
+  return isNaN(value) ? 0 : value;
+}
+
+function formatRand(amount) {
+  return amount.toFixed(2).replace('.', ',');
+}
+
+function computeTotal() {
+  var total = 0;
+  Object.keys(cart).forEach(function(item){
+    total += getPrice(item) * cart[item];
+  });
+  return total;
+}
+
+function renderCart() {
+  var list = document.getElementById('cartItems');
+  var totalBox = document.getElementById('cartTotal');
+
+  list.innerHTML = '';
+  var items = Object.keys(cart);
+
+  if (items.length === 0) {
+    list.innerHTML = '<li>Your cart is empty</li>';
+    totalBox.innerHTML = 'Total bill to pay: R0,00';
+    return;
+  }
+
+  items.forEach(function(item){
+    var qty = cart[item];
+
+    var li = document.createElement('li');
+    li.style.display = 'flex';
+    li.style.justifyContent = 'space-between';
+    li.style.alignItems = 'center';
+    li.style.gap = '10px';
+
+    var left = document.createElement('div');
+    left.style.flex = '1';
+    left.textContent = item;
+
+    var right = document.createElement('div');
+    right.style.display = 'flex';
+    right.style.alignItems = 'center';
+    right.style.gap = '8px';
+
+    var minus = document.createElement('button');
+    minus.type = 'button';
+    minus.textContent = '−';
+    minus.onclick = function(){ changeQty(item, -1); };
+
+    var qtySpan = document.createElement('span');
+    qtySpan.textContent = qty;
+    qtySpan.style.fontWeight = '900';
+    qtySpan.style.minWidth = '18px';
+    qtySpan.style.textAlign = 'center';
+
+    var plus = document.createElement('button');
+    plus.type = 'button';
+    plus.textContent = '+';
+    plus.onclick = function(){ changeQty(item, +1); };
+
+    right.appendChild(minus);
+    right.appendChild(qtySpan);
+    right.appendChild(plus);
+
+    li.appendChild(left);
+    li.appendChild(right);
+    list.appendChild(li);
+  });
+
+  totalBox.innerHTML = 'Total bill to pay: R' + formatRand(computeTotal());
+}
+
+function changeQty(item, delta){
+  if (!cart[item]) return;
+  cart[item] += delta;
+  if (cart[item] <= 0) delete cart[item];
+  updateCartCount();
+  renderCart();
+}
+
+function openCart() {
+  // always start at step 1 when opening
+  document.getElementById('cartStep1').style.display = 'block';
+  document.getElementById('cartStep2').style.display = 'none';
+
+  renderCart();
+  document.getElementById('cartModal').style.display = 'flex';
+}
+
+function closeCart() {
+  document.getElementById('cartModal').style.display = 'none';
+}
+
+/* STEP NAV */
+function goToDetails(){
+  if (Object.keys(cart).length === 0){
+    alert('Your cart is empty');
+    return;
+  }
+  document.getElementById('cartStep1').style.display = 'none';
+  document.getElementById('cartStep2').style.display = 'block';
+}
+
+function backToCart(){
+  document.getElementById('cartStep2').style.display = 'none';
+  document.getElementById('cartStep1').style.display = 'block';
+}
+
+/* FINAL SUBMIT */
+function submitOrder(){
+
+  var name = document.getElementById('custName').value.trim();
+  var phone = document.getElementById('custPhone').value.trim();
+  var email = document.getElementById('custEmail').value.trim();
+  var address = document.getElementById('custAddress').value.trim();
+
+  if (!name || !phone){
+    alert('Please enter your Full Name and Phone Number.');
+    return;
+  }
+
+  var items = Object.keys(cart);
+  var total = computeTotal();
+
+  var whatsappNumber = "27684860760";
+
+  var message =
+    "🛒 *NEW ORDER*%0A%0A" +
+    "*Customer Details*%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Email: " + (email || "N/A") + "%0A" +
+    "Address: " + (address || "N/A") + "%0A%0A" +
+    "*Order*%0A";
+
+  items.forEach(function(item){
+    message += "- " + item + " x" + cart[item] + "%0A";
+  });
+
+  message +=
+    "%0A*Total bill to pay:* R" + formatRand(total) +
+    "%0A%0APlease contact customer to confirm order and arrange payment.";
+
+  window.location.href =
+    "https://wa.me/" + whatsappNumber + "?text=" + message;
+}
+
+
+updateCartCount();
+</script>
+
+
+</body>
+</html>
